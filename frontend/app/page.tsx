@@ -2,8 +2,35 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { ArrowRight, BarChart3, ChartNoAxesCombined, Coins, Film, Gauge, ShieldCheck, Sparkles, Upload } from 'lucide-react'
 import SiteSidebar from '@/components/SiteSidebar'
+import { cookies } from 'next/headers'
+import { jwtVerify } from 'jose'
 
 export default async function LandingPage({ searchParams }: { searchParams: Promise<{ analysis?: string; race?: string }> }) {
+    const cookieStore = await cookies()
+    const token = cookieStore.get('kartscope_session')?.value
+    const secret = process.env.AUTH_SECRET
+
+    let authenticated = false
+
+    if (token && secret) {
+        try {
+            const { payload } = await jwtVerify(
+                token,
+                new TextEncoder().encode(secret),
+                { algorithms: ['HS256'] }
+            )
+
+            authenticated =
+                typeof payload.userId === 'number' &&
+                Number.isInteger(payload.userId)
+        } catch {
+            authenticated = false
+        }
+    }
+
+    if (!authenticated) {
+        redirect('/register')
+    }
   const params = await searchParams
   // Keep previously shared /?analysis=UUID and /?race=good|bad links working.
   if (params.analysis) redirect(`/analysis?analysis=${encodeURIComponent(params.analysis)}`)
