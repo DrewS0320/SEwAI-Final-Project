@@ -1,10 +1,130 @@
-# SEwAI Final Project
+# SEwAI Final Project — KartScope
 
 ### Team: Drew Strickland, Anna Kim
-## Mario Kart Skill Analysis Project
-A web application that evaluates Mario Kart 8 Deluxe races from gameplay videos. A player uploads a video of a race. Then the system reads information from the game's on-screen display, scores the performance, compares it against top players, and suggests ways to improve.
 
-## Current Status
-**For reviewers:** The code to evaluate for this milestone is 'PerformanceService.cs' and its tests. Other files are placeholders for planned features. 
+## Project Overview
 
-See [AI_USAGE.md](AI_USAGE.md) for how we used AI tools in this project.
+KartScope is a web application that evaluates Mario Kart 8 Deluxe races from gameplay videos. Users upload a race recording, and the system extracts information from the game's on-screen display, evaluates performance, compares results against world-record benchmarks, and provides personalized improvement suggestions.
+
+Users can also track their performance over time through a personal Skill Progression dashboard.
+
+## Main Features
+
+- User registration, login, and logout
+- Email-based password recovery
+- Gameplay video upload and analysis
+- Automated performance scoring
+- Lap performance and coin management evaluation
+- Personalized improvement suggestions
+- Demo races and scoring methodology
+- Automatic storage of analyzed race results
+- Personal race history and performance statistics
+- Interactive score and finish time progression charts
+- Protected routes and user-specific data access
+
+## Technology Stack
+
+| Component | Technology |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Charts | Recharts |
+| Performance Scoring | C# / .NET |
+| Video Analysis | Python, OpenCV, NumPy, Tesseract OCR |
+| Database | PostgreSQL |
+| Database Environment | Docker |
+| Authentication | JWT, bcrypt |
+| Email Service | Resend |
+| Version Control | Git and GitHub |
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- Python 3.12
+- .NET SDK compatible with the backend project
+- Tesseract OCR
+- Docker Desktop
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/DrewS0320/SEwAI-Final-Project.git
+cd SEwAI-Final-Project
+```
+
+### 2. Configure the Database
+
+Start Docker Desktop and configure the PostgreSQL database using the project's Docker configuration.
+
+Initialize the database using `database/schema.sql`.
+
+### 3. Install Python Dependencies
+
+```bash
+cd video-analysis
+python -m pip install -r requirements.txt
+cd ..
+```
+
+Make sure Python and Tesseract OCR are available in the system PATH.
+
+### 4. Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### 5. Configure Environment Variables
+
+Create a `.env.local` file inside the `frontend` directory:
+
+```env
+DATABASE_URL=postgresql://USERNAME:PASSWORD@localhost:5432/kartscope
+AUTH_SECRET=your_secure_random_secret
+RESEND_API_KEY=your_resend_api_key
+EMAIL_FROM=onboarding@resend.dev
+APP_URL=http://localhost:3000
+```
+
+If the application cannot locate the correct Python installation, specify its executable path using `KART_PYTHON`.
+
+**Note:** Do not commit environment variables or credentials to GitHub.
+
+### 6. Run the Application
+
+From the `frontend` directory:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Testing
+
+The application was tested for:
+
+- User registration and authentication
+- Password recovery
+- Database connectivity
+- Protected routes
+- User data isolation
+- Race result storage and validation
+- Skill progression statistics and charts
+- End-to-end gameplay video analysis
+- TypeScript compilation and production build
+
+## Current Limitations
+
+- Video analysis is currently calibrated for SNES Rainbow Road, 150cc Time Trials.
+- Automatic race boundary detection requires visible GO and FINISH banners.
+- Video quality and HUD visibility may affect analysis accuracy.
+- Some recordings may fail automatic banner detection.
+- Password recovery using Resend's testing sender has recipient restrictions. A verified sending domain is required for general use.
+
+## AI Usage
+
+See [AI_USAGE.md](AI_USAGE.md) for information about how AI tools were used during project development.
