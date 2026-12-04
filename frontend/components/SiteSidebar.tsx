@@ -1,3 +1,5 @@
+
+
 "use client";
 
 import Link from 'next/link'
@@ -10,10 +12,11 @@ import {
   Home,
   LayoutDashboard,
   Upload,
-  LogOut
+  LogOut,
+  TrendingUp
 } from 'lucide-react'
 
-type Section = 'home' | 'results' | 'races' | 'upload' | 'scoring'
+type Section = 'home' | 'results' | 'races' | 'upload' | 'scoring' | 'progression'
 
 type User = {
   username: string
@@ -87,6 +90,10 @@ export default function SiteSidebar({ active = 'home' }: { active?: Section }) {
           <Link className={active === 'upload' ? 'selected' : ''} href="/upload">
             <Upload size={17}/> Analyze video
           </Link>
+
+          <Link className={active === 'progression' ? 'selected' : ''} href="/progression">
+            <TrendingUp size={17}/> Skill Progression
+          </Link>
         </nav>
 
         <div className="sidebar-bottom">
@@ -137,6 +144,10 @@ export default function SiteSidebar({ active = 'home' }: { active?: Section }) {
 
         <Link className={active === 'upload' ? 'selected' : ''} href="/upload">
           <Upload size={17}/> Analyze
+        </Link>
+
+        <Link className={active === 'progression' ? 'selected' : ''} href="/progression">
+          <TrendingUp size={17}/> Progression
         </Link>
 
         {user && (

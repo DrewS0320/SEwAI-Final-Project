@@ -31,3 +31,6 @@ debug/
 # Environment variables and database credentials
 .env
 .env.local
+
+# Visual Studio
+.vs/
