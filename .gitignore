@@ -27,3 +27,10 @@ debug/
 # .NET build output
 **/bin/
 **/obj/
+
+# Environment variables and database credentials
+.env
+.env.local
+
+# Visual Studio
+.vs/
