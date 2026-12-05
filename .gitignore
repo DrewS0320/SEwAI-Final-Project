@@ -28,9 +28,10 @@ debug/
 **/bin/
 **/obj/
 
-# Environment variables and database credentials
-.env
-.env.local
-
 # Visual Studio
 .vs/
+
+# Environment variables and private credentials
+.env
+.env.local
+.env.*.local
