@@ -32,7 +32,7 @@ Users can also track their performance over time through a personal Skill Progre
 | Performance Scoring | C# / .NET |
 | Video Analysis | Python, OpenCV, NumPy, Tesseract OCR |
 | Database | PostgreSQL |
-| Database Environment | Docker |
+| Database Hosting | Supabase |
 | Authentication | JWT, bcrypt |
 | Email Service | Resend |
 | Version Control | Git and GitHub |
@@ -45,7 +45,7 @@ Users can also track their performance over time through a personal Skill Progre
 - Python 3.12
 - .NET SDK compatible with the backend project
 - Tesseract OCR
-- Docker Desktop
+- Access to the shared Supabase database
 
 ### 1. Clone the Repository
 
@@ -56,9 +56,13 @@ cd SEwAI-Final-Project
 
 ### 2. Configure the Database
 
-Start Docker Desktop and configure the PostgreSQL database using the project's Docker configuration.
+KartScope uses PostgreSQL hosted on Supabase.
 
-Initialize the database using `database/schema.sql`.
+The shared database has already been initialized using `database/schema.sql`.
+
+Obtain the Supabase Session Pooler connection credentials securely from the project administrator.
+
+The application automatically establishes a secure SSL connection using the included `frontend/supabase-ca.crt` certificate.
 
 ### 3. Install Python Dependencies
 
@@ -82,16 +86,24 @@ npm install
 Create a `.env.local` file inside the `frontend` directory:
 
 ```env
-DATABASE_URL=postgresql://USERNAME:PASSWORD@localhost:5432/kartscope
+DATABASE_URL=postgresql://USERNAME:PASSWORD@POOLER_HOST:5432/postgres
 AUTH_SECRET=your_secure_random_secret
 RESEND_API_KEY=your_resend_api_key
 EMAIL_FROM=onboarding@resend.dev
 APP_URL=http://localhost:3000
 ```
 
+Replace the database placeholders with the Supabase Session Pooler credentials. SSL verification is configured automatically by the application.
+
+Generate a secure authentication secret using:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
 If the application cannot locate the correct Python installation, specify its executable path using `KART_PYTHON`.
 
-**Note:** Do not commit environment variables or credentials to GitHub.
+**Note:** Do not commit environment files or credentials to GitHub.
 
 ### 6. Run the Application
 
@@ -109,11 +121,11 @@ The application was tested for:
 
 - User registration and authentication
 - Password recovery
-- Database connectivity
+- Supabase database connectivity and secure SSL connection
 - Protected routes
 - User data isolation
 - Race result storage and validation
-- Skill progression statistics and charts
+- Skill Progression statistics and charts
 - End-to-end gameplay video analysis
 - TypeScript compilation and production build
 
@@ -124,7 +136,10 @@ The application was tested for:
 - Video quality and HUD visibility may affect analysis accuracy.
 - Some recordings may fail automatic banner detection.
 - Password recovery using Resend's testing sender has recipient restrictions. A verified sending domain is required for general use.
+- User accounts and race results are stored in the cloud database, while uploaded videos and detailed analysis files are stored locally.
+- The database is hosted on Supabase, while the application currently runs locally.
 
 ## AI Usage
 
 See [AI_USAGE.md](AI_USAGE.md) for information about how AI tools were used during project development.
+ development.
